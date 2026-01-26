@@ -23,6 +23,25 @@ export interface GithubRepoListItem {
 	archived: boolean;
 }
 
+export interface GithubUserProfile {
+	login: string;
+	name: string | null;
+
+	avatar_url: string;
+	html_url: string;
+
+	bio: string | null;
+	company: string | null;
+	location: string | null;
+	blog: string | null;
+	twitter_username: string | null;
+
+	followers: number;
+	following: number;
+	public_repos: number;
+	public_gists: number;
+}
+
 export type GithubRepoDetails = GithubRepoListItem & {
 	open_issues_count: number;
 	watchers_count: number;
