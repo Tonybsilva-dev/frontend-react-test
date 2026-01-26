@@ -1,11 +1,13 @@
 "use client";
 
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ReactNode, FormEvent } from "react";
+import { FormEvent, ReactNode } from "react";
+
+import { useUserProfile } from "@/src/core/github/github.queries";
 import { useGithubUiStore } from "@/src/core/store/github-ui.store";
-import { useUserProfile } from "@/src/core/github";
+import { Header } from "@/src/shared/components/Header/header.components";
 
 export default function ProfileLayout({ children }: { children: ReactNode }) {
 	const pathname = usePathname();
@@ -25,31 +27,15 @@ export default function ProfileLayout({ children }: { children: ReactNode }) {
 	}
 
 	return (
-		<div className="min-h-screen bg-white">
-			{/* Top bar */}
-			<header className="bg-zinc-900 text-white">
-				<div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4">
-					<Image
-						src="/github-logo.svg"
-						alt="GitHub"
-						width={24}
-						height={24}
-						priority
-					/>
-					<span className="text-sm font-medium">GitHub</span>
-					<span className="text-sm text-zinc-300">/</span>
-					<span className="text-sm text-zinc-300">Profile</span>
-				</div>
-			</header>
+		<div className="w-full min-h-screen bg-white">
+			<Header />
 
-			<div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-8 md:grid-cols-[260px_1fr]">
-				{/* Sidebar */}
+			<div className="w-full flex justify-center">
+				<div className="w-full max-w-3xl grid grid-cols-1 gap-8 px-[96px] py-8 md:grid-cols-[260px_1fr]">
 				<aside className="md:pt-2">
 					<div className="flex flex-col items-center text-center">
 						<div className="h-24 w-24 overflow-hidden rounded-full bg-zinc-200">
 							{profile?.avatar_url ? (
-								// Using plain img to avoid Next remote image config during the test
-								// (you can switch to next/image later)
 								<img
 									src={profile.avatar_url}
 									alt={profile.name ?? profile.login}
@@ -142,9 +128,7 @@ export default function ProfileLayout({ children }: { children: ReactNode }) {
 					</div>
 				</aside>
 
-				{/* Main */}
 				<main>
-					{/* Tabs */}
 					<div className="flex items-end gap-6 border-b border-zinc-200 pb-2">
 						<Link
 							href="/"
@@ -171,7 +155,6 @@ export default function ProfileLayout({ children }: { children: ReactNode }) {
 						</Link>
 					</div>
 
-					{/* Search + Filters row */}
 					<div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 						<form onSubmit={onSubmit} className="relative w-full sm:max-w-md">
 							<input
@@ -207,6 +190,7 @@ export default function ProfileLayout({ children }: { children: ReactNode }) {
 
 					<div className="mt-6">{children}</div>
 				</main>
+				</div>
 			</div>
 		</div>
 	);
