@@ -1,0 +1,36 @@
+export interface GithubOwner {
+	login: string;
+	avatar_url: string;
+	html_url: string;
+}
+
+export interface GithubRepoListItem {
+	id: number;
+	name: string;
+	full_name: string;
+	description: string | null;
+	language: string | null;
+
+	stargazers_count: number;
+	forks_count: number;
+
+	updated_at: string;
+	html_url: string;
+
+	owner: GithubOwner;
+
+	fork: boolean;
+	archived: boolean;
+}
+
+export type GithubRepoDetails = GithubRepoListItem & {
+	open_issues_count: number;
+	watchers_count: number;
+	default_branch: string;
+	homepage: string | null;
+};
+
+export interface GithubApiError extends Error {
+	status: number;
+	documentation_url?: string;
+}

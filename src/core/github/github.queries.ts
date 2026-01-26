@@ -1,0 +1,73 @@
+import { useQuery, type UseQueryResult } from "@tanstack/react-query";
+import { githubGet } from "./github.client";
+import { githubEndpoints } from "./github.endpoints";
+import type { GithubRepoDetails, GithubRepoListItem } from "./github.types";
+
+const keys = {
+	repos: (username: string) => ["github", "repos", username] as const,
+	starred: (username: string) => ["github", "starred", username] as const,
+	repo: (owner: string, repo: string) =>
+		["github", "repo", owner, repo] as const,
+};
+
+export function useUserRepos(
+	username: string,
+): UseQueryResult<GithubRepoListItem[], Error> {
+	return useQuery({
+		queryKey: keys.repos(username),
+		queryFn: () =>
+			githubGet<GithubRepoListItem[]>(githubEndpoints.userRepos(username)),
+		enabled: !!username?.trim(),
+		staleTime: 1000 * 60,
+		refetchOnWindowFocus: false,
+		retry: (count, err: any) => {
+			const status = err?.status as number | undefined;
+			if (status === 404) return false; // user not found
+			if (status === 403) return false; // rate limit / forbidden
+			return count < 1;
+		},
+	});
+}
+
+export function useUserStarred(
+	username: string,
+	enabled: boolean,
+): UseQueryResult<GithubRepoListItem[], Error> {
+	return useQuery({
+		queryKey: keys.starred(username),
+		queryFn: () =>
+			githubGet<GithubRepoListItem[]>(githubEndpoints.userStarred(username)),
+		enabled: enabled && !!username?.trim(),
+		staleTime: 1000 * 60,
+		refetchOnWindowFocus: false,
+		retry: (count, err: any) => {
+			const status = err?.status as number | undefined;
+			if (status === 404) return false;
+			if (status === 403) return false;
+			return count < 1;
+		},
+	});
+}
+
+export function useRepoDetails(
+	owner: string | null | undefined,
+	repo: string | null | undefined,
+): UseQueryResult<GithubRepoDetails, Error> {
+	const o = owner?.trim() ?? "";
+	const r = repo?.trim() ?? "";
+
+	return useQuery({
+		queryKey: keys.repo(o, r),
+		queryFn: () =>
+			githubGet<GithubRepoDetails>(githubEndpoints.repoDetails(o, r)),
+		enabled: !!o && !!r,
+		staleTime: 1000 * 60,
+		refetchOnWindowFocus: false,
+		retry: (count, err: any) => {
+			const status = err?.status as number | undefined;
+			if (status === 404) return false;
+			if (status === 403) return false;
+			return count < 1;
+		},
+	});
+}
