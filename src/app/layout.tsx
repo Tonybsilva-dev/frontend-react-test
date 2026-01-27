@@ -24,10 +24,41 @@ const roboto = Roboto({
 
 export const metadata: Metadata = {
   title: {
-    template: "%s | Magazord",
-    default: "Magazord",
+    template: "%s | Magazord GitHub Explorer",
+    default: "Magazord GitHub Explorer",
   },
-  description: "Magazord | Github Explorer",
+  description:
+		"Magazord GitHub Explorer é uma interface para explorar perfis, repositórios e favoritos do GitHub com uma experiência focada em usabilidade.",
+  authors: [
+    {
+      name: "Antonio Silva",
+      url: "https://www.linkedin.com/in/tony-silva/",
+    },
+  ],
+  creator: "Antonio Silva",
+  publisher: "Antonio Silva | Magazord (teste técnico)",
+  openGraph: {
+    title: "Magazord GitHub Explorer",
+    description:
+			"Aplicação para explorar perfis, repositórios e favoritos do GitHub de forma simples e responsiva.",
+    type: "website",
+    siteName: "Magazord GitHub Explorer",
+    images: [
+      {
+        url: "/assets/cover-og.png",
+        width: 972,
+        height: 522,
+        alt: "Magazord | Teste Front-End",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Magazord GitHub Explorer",
+    description:
+			"Explore perfis e repositórios do GitHub com uma interface pensada para usabilidade.",
+    images: ["/assets/cover-og.png"],
+  },
 };
 
 export default function RootLayout({
