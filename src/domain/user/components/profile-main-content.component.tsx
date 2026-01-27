@@ -37,18 +37,13 @@ export const ProfileMainContent = ({
       starredCount={starredCount}
     />
 
-    <div className="mt-10 mb-5 flex flex-col gap-3 sm:flex-row sm:items-center">
-      <div className="flex-1 min-w-0">
-        <ProfileSearchBar
-          searchInput={searchInput}
-          onSearchChange={onSearchChange}
-          onSubmit={onSearchSubmit}
-        />
-      </div>
-
-      <div className="shrink-0">
-        <ProfileFilterButtons repositories={repositories} />
-      </div>
+    <div className="mt-4 sm:mt-6 md:mt-10 mb-3 sm:mb-4 md:mb-5">
+      <ProfileSearchBar
+        searchInput={searchInput}
+        onSearchChange={onSearchChange}
+        onSubmit={onSearchSubmit}
+        filters={<ProfileFilterButtons repositories={repositories} />}
+      />
     </div>
 
     <div className="mt-6">{children}</div>

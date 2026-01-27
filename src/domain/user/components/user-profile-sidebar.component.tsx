@@ -18,7 +18,7 @@ export const UserProfileSidebar = ({
   isLoading,
   error,
 }: UserProfileSidebarProps) => (
-  <aside className="md:pt-2">
+  <aside className="pt-0 md:pt-2">
     <div className="flex flex-col items-center text-center">
       <UserProfileAvatar profile={profile} username={username} />
 

@@ -8,7 +8,7 @@ interface RepoListProps {
 }
 
 export const RepoList = ({ repositories, onSelectRepo }: RepoListProps) => (
-  <ul className="w-full flex flex-col gap-8">
+  <ul className="w-full flex flex-col gap-4 sm:gap-6 md:gap-8">
     {repositories.map((repo) => (
       <RepoListItem key={repo.id} repo={repo} onSelect={onSelectRepo} />
     ))}

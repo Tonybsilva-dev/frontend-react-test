@@ -46,9 +46,11 @@ export default function ProfileLayout({ children }: { children: ReactNode }) {
 
   return (
     <div className="w-full min-h-screen bg-white">
-      <Header />
-      <div className="w-full flex justify-center mt-8">
-        <div className="w-full max-w-7xl grid grid-cols-1 gap-8 px-24 py-8 md:grid-cols-[var(--width-sidebar)_1fr]">
+      <div className="hidden md:block">
+        <Header />
+      </div>
+      <div className="w-full flex justify-center mt-4 sm:mt-6 md:mt-8">
+        <div className="w-full max-w-7xl grid grid-cols-1 gap-4 sm:gap-6 md:gap-8 px-4 sm:px-6 md:px-12 lg:px-24 py-4 sm:py-6 md:py-8 md:grid-cols-[var(--width-sidebar)_1fr]">
           <UserProfileSidebar
             profile={profile}
             username={username}

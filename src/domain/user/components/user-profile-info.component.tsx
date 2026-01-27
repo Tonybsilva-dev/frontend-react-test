@@ -10,11 +10,11 @@ export const UserProfileInfo = ({
   username,
 }: UserProfileInfoProps) => (
   <>
-    <h2 className="mt-4 text-lg font-semibold text-brand-black">
+    <h2 className="mt-4 text-base sm:text-lg font-semibold text-brand-black">
       {profile?.name ?? username ?? "—"}
     </h2>
     {profile?.bio ? (
-      <p className="mt-3 text-sm text-zinc-600">{profile.bio}</p>
+      <p className="mt-3 text-xs sm:text-sm text-zinc-600">{profile.bio}</p>
     ) : null}
   </>
 );

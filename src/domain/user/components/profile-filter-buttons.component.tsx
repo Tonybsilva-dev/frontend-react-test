@@ -64,7 +64,7 @@ export const ProfileFilterButtons = ({
   const langLabel = filters.language || "Language";
 
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex items-center gap-2 sm:gap-3">
       <div ref={typeRef} className="relative">
         <button
           type="button"
@@ -72,10 +72,8 @@ export const ProfileFilterButtons = ({
             setTypeOpen(!typeOpen);
             setLangOpen(false);
           }}
-          className="flex items-center justify-center gap-1.5 px-2 py-1 text-xs font-medium text-white"
+          className="flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 text-xs font-medium text-white min-w-[85px] sm:w-[105px] h-7 sm:h-[28px]"
           style={{
-            width: "105px",
-            height: "28px",
             borderRadius: "var(--radius-filter)",
             background:
 							"linear-gradient(to right, var(--brand-blue-dark), var(--brand-blue-light))",
@@ -92,7 +90,7 @@ export const ProfileFilterButtons = ({
         </button>
 
         {typeOpen && (
-          <div className="absolute right-0 top-full z-50 mt-1 w-40 rounded-md bg-white shadow-lg border border-gray-200">
+          <div className="absolute left-0 sm:right-0 top-full z-50 mt-1 w-40 rounded-md bg-white shadow-lg border border-gray-200">
             <div className="flex items-center justify-between px-5 py-2 border-b border-gray-200">
               <span className="text-sm text-gray-700">Select type</span>
               <button
@@ -144,10 +142,8 @@ export const ProfileFilterButtons = ({
             setLangOpen(!langOpen);
             setTypeOpen(false);
           }}
-          className="flex items-center justify-center gap-1.5 px-2 py-1 text-xs font-medium text-white"
+          className="flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 text-xs font-medium text-white min-w-[110px] sm:w-[145px] h-7 sm:h-[28px]"
           style={{
-            width: "145px",
-            height: "28px",
             borderRadius: "var(--radius-filter)",
             background:
 							"linear-gradient(to right, var(--brand-blue-dark), var(--brand-blue-light))",
@@ -164,7 +160,7 @@ export const ProfileFilterButtons = ({
         </button>
 
         {langOpen && (
-          <div className="absolute right-0 top-full z-50 mt-1 max-h-60 w-48 overflow-y-auto rounded-md bg-white shadow-lg border border-gray-200">
+          <div className="absolute left-0 sm:right-0 top-full z-50 mt-1 max-h-60 w-48 overflow-y-auto rounded-md bg-white shadow-lg border border-gray-200">
             <div className="flex items-center justify-between px-5 py-2 border-b border-gray-200 sticky top-0 bg-white">
               <span className="text-sm text-gray-700">Select language</span>
               <button
