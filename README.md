@@ -29,6 +29,14 @@ Gerenciar múltiplos estados de carregamento e sincronizar a aba de repositório
 - Estado: Zustand para gerenciar o usuário selecionado e persistir filtros de UI.
 - Performance: Debounce na busca para evitar disparos desnecessários a cada tecla pressionada.
 
+### 🧩 Desafios e Decisões
+
+Durante a implementação tomei algumas decisões importantes:
+
+- **Rate limit do GitHub**: optei por usar React Query e filtros locais para evitar requisições repetidas e depender menos da API em tempo real.
+- **Responsividade**: ajustei o layout, tipografia e espaçamentos para mobile, tablet e desktop, garantindo que busca, filtros e listas continuem usáveis em qualquer resolução.
+- **Tela de detalhes do repositório**: criei (com base em uma sugestão do desafio) uma página dedicada para detalhes, mantendo a identidade visual do perfil e focando apenas nas informações mais úteis (overview, estatísticas e últimas issues).
+
 ---
 
 ## ✨ Funcionalidades Principais
@@ -97,10 +105,16 @@ cd frontend-react-test
 # Instale as dependências
 npm install
 
-# Configure as variáveis de ambiente (opcional)
-# Crie um arquivo .env.local com:
-# NEXT_PUBLIC_GITHUB_TOKEN=seu_token_github
+# Crie o arquivo de variáveis de ambiente
+cp .env.example .env # ou crie manualmente
+
+# Edite o arquivo .env e defina o token do GitHub
+NEXT_PUBLIC_GITHUB_TOKEN=seu_token_github
+
+# Sem esse token a API do GitHub pode responder 403 rapidamente
 ```
+
+> Para mais detalhes sobre setup, consulte também `src/docs/setup.md`.
 
 ### Desenvolvimento
 
@@ -167,11 +181,17 @@ frontend-react-test/
 - **Otimizações**: Imagens otimizadas com Next.js Image
 - **Bundle**: Otimizado automaticamente pelo Next.js
 
+## 🚀 Possíveis Melhorias
+
+- **Performance**: implementar paginação ou scroll infinito nas listas de repositórios, ter um cache mais agressivo para detalhes de repositório e skeletons adicionais em telas críticas.
+- **Estrutura**: adicionar testes automatizados (unitários e de integração), separar ainda mais responsabilidades entre domínios, reforçar tipagens em pontos sensíveis e centralizar decisoes como centralização das configuraçoes de cache em constants compartilháveis `src/shared/constants/cache.constants.ts`.
+- **UX e acessibilidade**: mensagens de erro mais claras, estados vazios mais ricos, mais atributos `aria-*` e, no futuro, suporte a internacionalização (i18n).
+
 ---
 
 ## 📝 Licença
 
-Este projeto foi desenvolvido para um teste técnico apenas **Magazord** - Rio do Sul, SC.
+Este projeto foi desenvolvido para um teste técnico apenas. **Magazord** - Rio do Sul, SC.
 
 ---
 
@@ -181,7 +201,7 @@ Este projeto foi desenvolvido para um teste técnico apenas **Magazord** - Rio d
 Coordenador de Desenvolvimento Frontend
 
 - 💼 LinkedIn: [acesse aqui](https://www.linkedin.com/in/tony-silva/)
-- 📧 Email: contato@antoniobsilva.com.br
+- 📧 Email: <contato@antoniobsilva.com.br>
 
 ---
 
