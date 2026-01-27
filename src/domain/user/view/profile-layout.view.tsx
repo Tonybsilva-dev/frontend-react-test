@@ -14,7 +14,7 @@ interface ProfileLayoutViewProps {
 	isRepos: boolean;
 	isStarred: boolean;
 	searchInput: string;
-	onSearchInputChange: (value: string) => void;
+	onSearchChange: (value: string) => void;
 	onSearchSubmit: (e: FormEvent) => void;
 	reposCount?: number;
 	starredCount?: number;
@@ -30,7 +30,7 @@ export const ProfileLayoutView = ({
   isRepos,
   isStarred,
   searchInput,
-  onSearchInputChange,
+  onSearchChange,
   onSearchSubmit,
   reposCount,
   starredCount,
@@ -50,7 +50,7 @@ export const ProfileLayoutView = ({
         isRepos={isRepos}
         isStarred={isStarred}
         searchInput={searchInput}
-        onSearchInputChange={onSearchInputChange}
+        onSearchChange={onSearchChange}
         onSearchSubmit={onSearchSubmit}
         reposCount={reposCount}
         starredCount={starredCount}

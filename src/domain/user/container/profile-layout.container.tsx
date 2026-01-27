@@ -41,7 +41,7 @@ export const ProfileLayoutContainer = ({
       isRepos={isRepos}
       isStarred={isStarred}
       searchInput={searchInput}
-      onSearchInputChange={setSearchInput}
+      onSearchChange={setSearchInput}
       onSearchSubmit={onSubmit}
     >
       {children}
