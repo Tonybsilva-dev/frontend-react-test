@@ -22,8 +22,6 @@ export const StarredListView = ({
       <StarredList repositories={repositories} />
     )}
 
-    {!isLoading && !error && repositories.length === 0 && (
-      <StarredEmptyState />
-    )}
+    {!isLoading && !error && repositories.length === 0 && <StarredEmptyState />}
   </section>
 );

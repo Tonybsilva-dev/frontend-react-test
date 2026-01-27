@@ -49,6 +49,21 @@ export type GithubRepoDetails = GithubRepoListItem & {
 	homepage: string | null;
 };
 
+export interface GithubIssueUser {
+	login: string;
+	avatar_url: string;
+}
+
+export interface GithubIssue {
+	id: number;
+	number: number;
+	title: string;
+	user: GithubIssueUser;
+	state: string;
+	created_at: string;
+	updated_at: string;
+}
+
 export interface GithubApiError extends Error {
 	status: number;
 	documentation_url?: string;

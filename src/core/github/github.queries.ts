@@ -4,6 +4,7 @@ import type { RepoFilters } from "../store/github-ui.store";
 import { githubGet } from "./github.client";
 import { githubEndpoints } from "./github.endpoints";
 import type {
+  GithubIssue,
   GithubRepoDetails,
   GithubRepoListItem,
   GithubUserProfile,
@@ -16,12 +17,16 @@ const keys = {
 		["github", "starred", username, filters] as const,
   repo: (owner: string, repo: string) =>
 		["github", "repo", owner, repo] as const,
+  issues: (owner: string, repo: string) =>
+		["github", "issues", owner, repo] as const,
   profile: (username: string) => ["github", "profile", username] as const,
 };
 
 const retryLogic = (count: number, err: any) => {
   const status = err?.status as number | undefined;
-  if (status === 404 || status === 403) {return false;}
+  if (status === 404 || status === 403) {
+    return false;
+  }
   return count < 1;
 };
 
@@ -71,6 +76,24 @@ export function useRepoDetails(
     queryKey: keys.repo(o, r),
     queryFn: () =>
       githubGet<GithubRepoDetails>(githubEndpoints.repoDetails(o, r)),
+    enabled: !!o && !!r,
+    staleTime: 1000 * 60,
+    refetchOnWindowFocus: false,
+    retry: retryLogic,
+  });
+}
+
+export function useRepoIssues(
+  owner: string | null | undefined,
+  repo: string | null | undefined,
+): UseQueryResult<GithubIssue[], Error> {
+  const o = owner?.trim() ?? "";
+  const r = repo?.trim() ?? "";
+
+  return useQuery({
+    queryKey: keys.issues(o, r),
+    queryFn: () =>
+      githubGet<GithubIssue[]>(githubEndpoints.repoIssues(o, r)),
     enabled: !!o && !!r,
     staleTime: 1000 * 60,
     refetchOnWindowFocus: false,

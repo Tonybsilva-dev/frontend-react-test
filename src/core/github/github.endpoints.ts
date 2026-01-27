@@ -49,4 +49,7 @@ export const githubEndpoints = {
 
   repoDetails: (owner: string, repo: string) =>
     `${BASE}/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`,
+
+  repoIssues: (owner: string, repo: string) =>
+    `${BASE}/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/issues?state=open&per_page=100`,
 } as const;
