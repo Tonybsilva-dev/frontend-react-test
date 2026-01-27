@@ -6,17 +6,15 @@ interface UserProfileInfoProps {
 }
 
 export const UserProfileInfo = ({
-	profile,
-	username,
-}: UserProfileInfoProps) => {
-	return (
-		<>
-			<h2 className="mt-4 text-lg font-semibold text-brand-black">
-				{profile?.name ?? username ?? "—"}
-			</h2>
-			{profile?.bio ? (
-				<p className="mt-3 text-sm text-zinc-600">{profile.bio}</p>
-			) : null}
-		</>
-	);
-};
+  profile,
+  username,
+}: UserProfileInfoProps) => (
+  <>
+    <h2 className="mt-4 text-lg font-semibold text-brand-black">
+      {profile?.name ?? username ?? "—"}
+    </h2>
+    {profile?.bio ? (
+      <p className="mt-3 text-sm text-zinc-600">{profile.bio}</p>
+    ) : null}
+  </>
+);

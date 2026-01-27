@@ -1,75 +1,76 @@
 "use client";
 
-import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
+import type { ReactNode } from "react";
 import type { FormEvent } from "react";
-import { Header } from "@/src/shared/components/Header/header.components";
+
 import {
-	useUserProfile,
-	useUserRepos,
-	useUserStarred,
+  useUserProfile,
+  useUserRepos,
+  useUserStarred,
 } from "@/src/core/github/github.queries";
 import { useGithubUiStore } from "@/src/core/store/github-ui.store";
-import { UserProfileSidebar } from "@/src/domain/user/components/user-profile-sidebar.component";
 import { ProfileMainContent } from "@/src/domain/user/components/profile-main-content.component";
+import { UserProfileSidebar } from "@/src/domain/user/components/user-profile-sidebar.component";
+import { Header } from "@/src/shared/components/Header/header.components";
 
 export default function ProfileLayout({ children }: { children: ReactNode }) {
-	const pathname = usePathname();
+  const pathname = usePathname();
 
-	const {
-		username,
-		setUsername,
-		searchInput,
-		setSearchInput,
-		submitSearch,
-		filters,
-	} = useGithubUiStore();
+  const {
+    username,
+    setUsername,
+    searchInput,
+    setSearchInput,
+    submitSearch,
+    filters,
+  } = useGithubUiStore();
 
-	const isRepos = pathname === "/";
-	const isStarred = pathname.startsWith("/starred");
+  const isRepos = pathname === "/";
+  const isStarred = pathname.startsWith("/starred");
 
-	const profileQuery = useUserProfile(username);
-	const reposQuery = useUserRepos(username, filters);
-	const starredQuery = useUserStarred(username, isStarred, filters);
+  const profileQuery = useUserProfile(username);
+  const reposQuery = useUserRepos(username, filters);
+  const starredQuery = useUserStarred(username, isStarred, filters);
 
-	const profile = profileQuery.data;
-	const reposCount = reposQuery.data?.length;
-	const starredCount = starredQuery.data?.length;
+  const profile = profileQuery.data;
+  const reposCount = reposQuery.data?.length;
+  const starredCount = starredQuery.data?.length;
 
-	const currentRepositories = isStarred ? starredQuery.data : reposQuery.data;
+  const currentRepositories = isStarred ? starredQuery.data : reposQuery.data;
 
-	function onSubmit(e: FormEvent) {
-		e.preventDefault();
-		submitSearch();
-	}
+  function onSubmit(e: FormEvent) {
+    e.preventDefault();
+    submitSearch();
+  }
 
-	return (
-		<div className="w-full min-h-screen bg-white">
-			<Header />
-			<div className="w-full flex justify-center mt-8">
-				<div className="w-full max-w-7xl grid grid-cols-1 gap-8 px-24 py-8 md:grid-cols-[var(--width-sidebar)_1fr]">
-					<UserProfileSidebar
-						profile={profile}
-						username={username}
-						onUsernameChange={setUsername}
-						isLoading={profileQuery.isLoading}
-						error={profileQuery.error ?? null}
-					/>
+  return (
+    <div className="w-full min-h-screen bg-white">
+      <Header />
+      <div className="w-full flex justify-center mt-8">
+        <div className="w-full max-w-7xl grid grid-cols-1 gap-8 px-24 py-8 md:grid-cols-[var(--width-sidebar)_1fr]">
+          <UserProfileSidebar
+            profile={profile}
+            username={username}
+            onUsernameChange={setUsername}
+            isLoading={profileQuery.isLoading}
+            error={profileQuery.error ?? null}
+          />
 
-					<ProfileMainContent
-						isRepos={isRepos}
-						isStarred={isStarred}
-						searchInput={searchInput}
-						onSearchChange={setSearchInput}
-						onSearchSubmit={onSubmit}
-						reposCount={reposCount}
-						starredCount={starredCount}
-						repositories={currentRepositories}
-					>
-						{children}
-					</ProfileMainContent>
-				</div>
-			</div>
-		</div>
-	);
+          <ProfileMainContent
+            isRepos={isRepos}
+            isStarred={isStarred}
+            searchInput={searchInput}
+            onSearchChange={setSearchInput}
+            onSearchSubmit={onSubmit}
+            reposCount={reposCount}
+            starredCount={starredCount}
+            repositories={currentRepositories}
+          >
+            {children}
+          </ProfileMainContent>
+        </div>
+      </div>
+    </div>
+  );
 }

@@ -43,34 +43,34 @@ interface UiState {
 }
 
 const defaultFilters: RepoFilters = {
-	sort: "updated",
-	direction: "desc",
-	fork: "all",
-	archived: "all",
-	language: null,
+  sort: "updated",
+  direction: "desc",
+  fork: "all",
+  archived: "all",
+  language: null,
 };
 
 export const useGithubUiStore = create<UiState>((set, get) => ({
-	username: "gabrielscordeiro",
-	activeTab: "repositories",
+  username: "gabrielscordeiro",
+  activeTab: "repositories",
 
-	searchInput: "",
-	submittedQuery: "",
+  searchInput: "",
+  submittedQuery: "",
 
-	filters: defaultFilters,
+  filters: defaultFilters,
 
-	selectedRepo: null,
+  selectedRepo: null,
 
-	setUsername: (username) => set({ username: username.trim() }),
-	setActiveTab: (tab) => set({ activeTab: tab }),
+  setUsername: (username) => set({ username: username.trim() }),
+  setActiveTab: (tab) => set({ activeTab: tab }),
 
-	setSearchInput: (value) => set({ searchInput: value }),
-	submitSearch: () => set({ submittedQuery: get().searchInput.trim() }),
+  setSearchInput: (value) => set({ searchInput: value }),
+  submitSearch: () => set({ submittedQuery: get().searchInput.trim() }),
 
-	setFilters: (patch) =>
-		set((state) => ({ filters: { ...state.filters, ...patch } })),
-	clearFilters: () => set({ filters: defaultFilters }),
+  setFilters: (patch) =>
+    set((state) => ({ filters: { ...state.filters, ...patch } })),
+  clearFilters: () => set({ filters: defaultFilters }),
 
-	selectRepo: (repo) => set({ selectedRepo: repo }),
-	clearSelectedRepo: () => set({ selectedRepo: null }),
+  selectRepo: (repo) => set({ selectedRepo: repo }),
+  clearSelectedRepo: () => set({ selectedRepo: null }),
 }));
