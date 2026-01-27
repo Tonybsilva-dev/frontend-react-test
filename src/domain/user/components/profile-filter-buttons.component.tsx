@@ -21,55 +21,46 @@ export const ProfileFilterButtons = ({
 	const { filters, setFilters } = useGithubUiStore();
 
 	const [typeOpen, setTypeOpen] = useState(false);
-	const [languageOpen, setLanguageOpen] = useState(false);
+	const [langOpen, setLangOpen] = useState(false);
 	const typeRef = useRef<HTMLDivElement>(null);
-	const languageRef = useRef<HTMLDivElement>(null);
+	const langRef = useRef<HTMLDivElement>(null);
 
-	const availableLanguages = useMemo(() => {
-		const languages = new Set<string>();
+	const langs = useMemo(() => {
+		const set = new Set<string>();
 		repositories.forEach((repo) => {
 			if (repo.language) {
-				languages.add(repo.language);
+				set.add(repo.language);
 			}
 		});
-		return Array.from(languages).sort();
+		return Array.from(set).sort();
 	}, [repositories]);
 
 	useEffect(() => {
-		const handleClickOutside = (event: MouseEvent) => {
-			if (typeRef.current && !typeRef.current.contains(event.target as Node)) {
+		const onOutsideClick = (e: MouseEvent) => {
+			if (typeRef.current && !typeRef.current.contains(e.target as Node)) {
 				setTypeOpen(false);
 			}
-			if (
-				languageRef.current &&
-				!languageRef.current.contains(event.target as Node)
-			) {
-				setLanguageOpen(false);
+			if (langRef.current && !langRef.current.contains(e.target as Node)) {
+				setLangOpen(false);
 			}
 		};
 
-		document.addEventListener("mousedown", handleClickOutside);
-		return () => document.removeEventListener("mousedown", handleClickOutside);
+		document.addEventListener("mousedown", onOutsideClick);
+		return () => document.removeEventListener("mousedown", onOutsideClick);
 	}, []);
 
-	const handleTypeSelect = (value: string) => {
+	const onTypeSelect = (value: string) => {
 		setFilters({ fork: value as "all" | "only" | "exclude" });
 		setTypeOpen(false);
 	};
 
-	const handleLanguageSelect = (language: string | null) => {
-		setFilters({ language });
-		setLanguageOpen(false);
+	const onLangSelect = (lang: string | null) => {
+		setFilters({ language: lang });
+		setLangOpen(false);
 	};
 
-	const getTypeLabel = () => {
-		const option = TYPE_OPTIONS.find((opt) => opt.value === filters.fork);
-		return option?.label || "Type";
-	};
-
-	const getLanguageLabel = () => {
-		return filters.language || "Language";
-	};
+	const typeLabel = TYPE_OPTIONS.find((opt) => opt.value === filters.fork)?.label || "Type";
+	const langLabel = filters.language || "Language";
 
 	return (
 		<div className="flex items-center gap-3">
@@ -78,7 +69,7 @@ export const ProfileFilterButtons = ({
 					type="button"
 					onClick={() => {
 						setTypeOpen(!typeOpen);
-						setLanguageOpen(false);
+						setLangOpen(false);
 					}}
 					className="flex items-center justify-center gap-1.5 px-2 py-1 text-xs font-medium text-white"
 					style={{
@@ -96,7 +87,7 @@ export const ProfileFilterButtons = ({
 						height={12}
 						className="h-3 w-3"
 					/>
-					{getTypeLabel()}
+					{typeLabel}
 				</button>
 
 				{typeOpen && (
@@ -118,7 +109,7 @@ export const ProfileFilterButtons = ({
 								<button
 									key={option.value}
 									type="button"
-									onClick={() => handleTypeSelect(option.value)}
+									onClick={() => onTypeSelect(option.value)}
 									className={`w-full flex items-center text-left text-sm text-gray-700 hover:bg-gray-50 py-2 px-5 ${
 										index > 0 ? "border-t border-gray-200" : ""
 									}`}
@@ -145,11 +136,11 @@ export const ProfileFilterButtons = ({
 				)}
 			</div>
 
-			<div ref={languageRef} className="relative">
+			<div ref={langRef} className="relative">
 				<button
 					type="button"
 					onClick={() => {
-						setLanguageOpen(!languageOpen);
+						setLangOpen(!langOpen);
 						setTypeOpen(false);
 					}}
 					className="flex items-center justify-center gap-1.5 px-2 py-1 text-xs font-medium text-white"
@@ -168,16 +159,16 @@ export const ProfileFilterButtons = ({
 						height={12}
 						className="h-3 w-3"
 					/>
-					{getLanguageLabel()}
+					{langLabel}
 				</button>
 
-				{languageOpen && (
+				{langOpen && (
 					<div className="absolute right-0 top-full z-50 mt-1 max-h-60 w-48 overflow-y-auto rounded-md bg-white shadow-lg border border-gray-200">
 						<div className="flex items-center justify-between px-5 py-2 border-b border-gray-200 sticky top-0 bg-white">
 							<span className="text-sm text-gray-700">Select language</span>
 							<button
 								type="button"
-								onClick={() => setLanguageOpen(false)}
+								onClick={() => setLangOpen(false)}
 								className="text-gray-500 hover:text-gray-700 text-lg leading-none"
 								style={{ padding: "0", width: "20px", height: "20px" }}
 							>
@@ -188,7 +179,7 @@ export const ProfileFilterButtons = ({
 						<div>
 							<button
 								type="button"
-								onClick={() => handleLanguageSelect(null)}
+								onClick={() => onLangSelect(null)}
 								className="w-full flex items-center text-left text-sm text-gray-700 hover:bg-gray-50 py-2 px-5"
 							>
 								{!filters.language && (
@@ -203,14 +194,14 @@ export const ProfileFilterButtons = ({
 									All
 								</span>
 							</button>
-							{availableLanguages.map((language) => (
+							{langs.map((lang) => (
 								<button
-									key={language}
+									key={lang}
 									type="button"
-									onClick={() => handleLanguageSelect(language)}
+									onClick={() => onLangSelect(lang)}
 									className="w-full flex items-center text-left text-sm text-gray-700 hover:bg-gray-50 py-2 px-5 border-t border-gray-200"
 								>
-									{filters.language === language && (
+									{filters.language === lang && (
 										<span
 											className="text-black font-bold"
 											style={{ marginRight: "8px" }}
@@ -220,10 +211,10 @@ export const ProfileFilterButtons = ({
 									)}
 									<span
 										style={{
-											marginLeft: filters.language === language ? "0" : "28px",
+											marginLeft: filters.language === lang ? "0" : "28px",
 										}}
 									>
-										{language}
+										{lang}
 									</span>
 								</button>
 							))}

@@ -8,7 +8,7 @@ interface ProfileMainContentProps {
 	isRepos: boolean;
 	isStarred: boolean;
 	searchInput: string;
-	onSearchInputChange: (value: string) => void;
+	onSearchChange: (value: string) => void;
 	onSearchSubmit: (e: FormEvent) => void;
 	reposCount?: number;
 	starredCount?: number;
@@ -20,7 +20,7 @@ export const ProfileMainContent = ({
 	isRepos,
 	isStarred,
 	searchInput,
-	onSearchInputChange,
+	onSearchChange,
 	onSearchSubmit,
 	reposCount,
 	starredCount,
@@ -36,14 +36,11 @@ export const ProfileMainContent = ({
 				starredCount={starredCount}
 			/>
 
-			<div
-				className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center"
-				style={{ marginBottom: "20px", marginTop: "40px" }}
-			>
+			<div className="mt-10 mb-5 flex flex-col gap-3 sm:flex-row sm:items-center">
 				<div className="flex-1 min-w-0">
 					<ProfileSearchBar
 						searchInput={searchInput}
-						onSearchInputChange={onSearchInputChange}
+						onSearchChange={onSearchChange}
 						onSubmit={onSearchSubmit}
 					/>
 				</div>

@@ -18,7 +18,7 @@ export interface SelectedRepo {
 	name: string;
 }
 
-interface GithubUiState {
+interface UiState {
 	username: string;
 	activeTab: GithubTab;
 
@@ -50,7 +50,7 @@ const defaultFilters: RepoFilters = {
 	language: null,
 };
 
-export const useGithubUiStore = create<GithubUiState>((set, get) => ({
+export const useGithubUiStore = create<UiState>((set, get) => ({
 	username: "gabrielscordeiro",
 	activeTab: "repositories",
 

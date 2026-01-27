@@ -46,7 +46,7 @@ export default function ProfileLayout({ children }: { children: ReactNode }) {
 	return (
 		<div className="w-full min-h-screen bg-white">
 			<Header />
-			<div className="w-full flex justify-center" style={{ marginTop: "32px" }}>
+			<div className="w-full flex justify-center mt-8">
 				<div className="w-full max-w-7xl grid grid-cols-1 gap-8 px-24 py-8 md:grid-cols-[var(--width-sidebar)_1fr]">
 					<UserProfileSidebar
 						profile={profile}
@@ -60,7 +60,7 @@ export default function ProfileLayout({ children }: { children: ReactNode }) {
 						isRepos={isRepos}
 						isStarred={isStarred}
 						searchInput={searchInput}
-						onSearchInputChange={setSearchInput}
+						onSearchChange={setSearchInput}
 						onSearchSubmit={onSubmit}
 						reposCount={reposCount}
 						starredCount={starredCount}

@@ -12,59 +12,28 @@ export const RepoListItem = ({ repo, onSelect }: RepoListItemProps) => {
 			<button
 				type="button"
 				onClick={() => onSelect({ owner: repo.owner.login, name: repo.name })}
-				className="w-full rounded-lg bg-brand-white p-4 text-left"
-				style={{ paddingBottom: "12px", paddingTop: "12px" }}
+				className="w-full rounded-lg bg-brand-white py-3 px-4 text-left"
 			>
 				<div className="flex items-start justify-between gap-4">
 					<div className="min-w-0 flex-1">
-						<p
-							className="truncate font-light text-brand-black"
-							style={{
-								fontSize: "18px",
-								lineHeight: "100%",
-								letterSpacing: "0%",
-							}}
-						>
+						<p className="truncate font-light text-brand-black text-lg leading-none">
 							<span>{repo.owner.login}</span>
 							<span> / </span>
 							<span className="text-blue-600 hover:underline">{repo.name}</span>
 						</p>
 						{repo.description ? (
-							<p
-								className="line-clamp-2 font-normal text-zinc-600"
-								style={{
-									marginTop: "6px",
-									fontSize: "14px",
-									lineHeight: "100%",
-									letterSpacing: "0%",
-								}}
-							>
+							<p className="line-clamp-2 font-normal text-zinc-600 mt-1.5 text-sm leading-none">
 								{repo.description}
 							</p>
 						) : (
-							<p
-								className="font-normal text-zinc-400"
-								style={{
-									marginTop: "6px",
-									fontSize: "14px",
-									lineHeight: "100%",
-									letterSpacing: "0%",
-								}}
-							>
+							<p className="font-normal text-zinc-400 mt-1.5 text-sm leading-none">
 								No description
 							</p>
 						)}
 					</div>
 				</div>
 
-				<div
-					className="mt-2.5 flex flex-wrap items-center gap-3 font-normal text-black"
-					style={{
-						fontSize: "14px",
-						lineHeight: "100%",
-						letterSpacing: "0%",
-					}}
-				>
+				<div className="mt-2.5 flex flex-wrap items-center gap-3 font-normal text-black text-sm leading-none">
 					<span className="inline-flex items-center gap-1">
 						<span aria-hidden>★</span>
 						{repo.stargazers_count}

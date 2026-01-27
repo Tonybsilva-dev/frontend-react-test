@@ -27,11 +27,7 @@ export const ProfileTabs = ({
 					alt="Repositories"
 					width={24}
 					height={24}
-					className="h-5 w-5"
-					style={{
-						opacity: isRepos ? 1 : 0.6,
-						filter: isRepos ? "none" : "grayscale(100%)",
-					}}
+					className={`h-5 w-5 ${isRepos ? "opacity-100" : "opacity-60 grayscale"}`}
 				/>
 				<span
 					className={`text-sm font-medium ${
@@ -58,11 +54,7 @@ export const ProfileTabs = ({
 					alt="Starred"
 					width={24}
 					height={24}
-					className="h-5 w-5"
-					style={{
-						opacity: isStarred ? 1 : 0.6,
-						filter: isStarred ? "none" : "grayscale(100%)",
-					}}
+					className={`h-5 w-5 ${isStarred ? "opacity-100" : "opacity-60 grayscale"}`}
 				/>
 				<span
 					className={`text-sm font-medium ${

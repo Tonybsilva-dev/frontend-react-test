@@ -18,6 +18,12 @@ const keys = {
 	profile: (username: string) => ["github", "profile", username] as const,
 };
 
+const retryLogic = (count: number, err: any) => {
+	const status = err?.status as number | undefined;
+	if (status === 404 || status === 403) return false;
+	return count < 1;
+};
+
 export function useUserRepos(
 	username: string,
 	filters: RepoFilters,
@@ -31,12 +37,7 @@ export function useUserRepos(
 		enabled: !!username?.trim(),
 		staleTime: 1000 * 60,
 		refetchOnWindowFocus: false,
-		retry: (count, err: any) => {
-			const status = err?.status as number | undefined;
-			if (status === 404) return false; // user not found
-			if (status === 403) return false; // rate limit / forbidden
-			return count < 1;
-		},
+		retry: retryLogic,
 	});
 }
 
@@ -54,12 +55,7 @@ export function useUserStarred(
 		enabled: enabled && !!username?.trim(),
 		staleTime: 1000 * 60,
 		refetchOnWindowFocus: false,
-		retry: (count, err: any) => {
-			const status = err?.status as number | undefined;
-			if (status === 404) return false;
-			if (status === 403) return false;
-			return count < 1;
-		},
+		retry: retryLogic,
 	});
 }
 
@@ -77,12 +73,7 @@ export function useRepoDetails(
 		enabled: !!o && !!r,
 		staleTime: 1000 * 60,
 		refetchOnWindowFocus: false,
-		retry: (count, err: any) => {
-			const status = err?.status as number | undefined;
-			if (status === 404) return false;
-			if (status === 403) return false;
-			return count < 1;
-		},
+		retry: retryLogic,
 	});
 }
 
@@ -96,11 +87,6 @@ export function useUserProfile(
 		enabled: !!username?.trim(),
 		staleTime: 1000 * 60,
 		refetchOnWindowFocus: false,
-		retry: (count, err: any) => {
-			const status = err?.status as number | undefined;
-			if (status === 404) return false;
-			if (status === 403) return false;
-			return count < 1;
-		},
+		retry: retryLogic,
 	});
 }

@@ -3,13 +3,13 @@ import type { FormEvent } from "react";
 
 interface ProfileSearchBarProps {
 	searchInput: string;
-	onSearchInputChange: (value: string) => void;
+	onSearchChange: (value: string) => void;
 	onSubmit: (e: FormEvent) => void;
 }
 
 export const ProfileSearchBar = ({
 	searchInput,
-	onSearchInputChange,
+	onSearchChange,
 	onSubmit,
 }: ProfileSearchBarProps) => {
 	return (
@@ -24,9 +24,8 @@ export const ProfileSearchBar = ({
 				/>
 				<input
 					value={searchInput}
-					onChange={(e) => onSearchInputChange(e.target.value)}
+					onChange={(e) => onSearchChange(e.target.value)}
 					placeholder="Search Here"
-					style={{ paddingLeft: "24px" }}
 					className="w-full h-8 border-0 border-b border-brand-border-gray bg-transparent pl-6 pr-3 text-sm text-zinc-500 placeholder:text-zinc-400 outline-none focus:border-zinc-400"
 				/>
 			</div>
