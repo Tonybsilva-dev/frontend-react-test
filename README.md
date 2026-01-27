@@ -4,15 +4,14 @@
 # Magazord | GitHub Explorer
 
 ![Status](https://img.shields.io/badge/Status-In_Progress-success?style=for-the-badge)
-![Framework](https://img.shields.io/badge/React-19-blue?style=for-the-badge&logo=[LOGO])
+![Framework](https://img.shields.io/badge/React-19-blue?style=for-the-badge&logo=react)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=for-the-badge&logo=typescript)
-![CSS Framework](https://img.shields.io/badge/Tailwind_CSS-4-blue?style=for-the-badge&logo=[LOGO])
+![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38bdf8?style=for-the-badge&logo=tailwind-css)
 
 <img src="public/logo-magazord.png" alt="Magazord | GitHub Explorer" width="300">
 
 **Magazord | GitHub Explorer - Rio do Sul, SC 🇧🇷**
-
-[Ver Demo]([URL_DEMO]) • [Ação Principal]([URL_ACAO_PRINCIPAL]) • [Painel Admin]([URL_ADMIN])
 
 </div>
 
@@ -48,18 +47,34 @@ Gerenciar múltiplos estados de carregamento e sincronizar a aba de repositório
 
 ### Core
 
-- **Framework**: React 19 + TypeScript + NextJS 16
+- **Framework**: React 19 + TypeScript + Next.js 16
 - **Arquitetura**: Domain Driven Design + Split Feature
 - **Estilo**: Tailwind CSS v4
 - **Gerenciamento de estado**:
   - **Interface**: Zustand
-  - **Server**: React Query
+  - **Server**: React Query (TanStack Query)
+- **Linting**: ESLint com estilo Google e ordenação automática de imports
 
-### Deploy & Infra
+### Referências de Estilo
 
-- **Hospedagem**: Vercel + Cloudflare
-- **Analytics**: Vercel Analystics
-- **CI/CD**: Github action
+As regras de linting e formatação seguem o [Google JavaScript Style Guide](https://google.github.io/styleguide/jsguide.html), incluindo:
+
+- Indentação de 2 espaços
+- Aspas duplas para strings
+- Ponto e vírgula obrigatório
+- Limite de 100 caracteres por linha
+- Espaçamento e formatação conforme padrões do Google
+- Uso de `const` e `let` (não `var`)
+- Preferência por arrow functions
+
+### Principais Dependências
+
+- `next`: 16.1.4
+- `react`: 19.2.3
+- `typescript`: 5
+- `@tanstack/react-query`: 5.90.20
+- `zustand`: 5.0.10
+- `tailwindcss`: 4
 
 ---
 
@@ -67,7 +82,7 @@ Gerenciar múltiplos estados de carregamento e sincronizar a aba de repositório
 
 ### Pré-requisitos
 
-- Node.js [VERSÃO]+
+- Node.js 20+
 - npm ou pnpm
 
 ### Instalação
@@ -82,9 +97,9 @@ cd frontend-react-test
 # Instale as dependências
 npm install
 
-# Configure as variáveis de ambiente
-cp .env.example .env
-# Preencha com suas credenciais do [SERVIÇO_1] e [SERVIÇO_2]
+# Configure as variáveis de ambiente (opcional)
+# Crie um arquivo .env.local com:
+# NEXT_PUBLIC_GITHUB_TOKEN=seu_token_github
 ```
 
 ### Desenvolvimento
@@ -94,16 +109,22 @@ cp .env.example .env
 npm run dev
 ```
 
-Aplicação disponível em `http://localhost:[PORTA]`
+Aplicação disponível em `http://localhost:3000`
 
-### Build para Produção
+### Scripts Disponíveis
 
 ```bash
-# Crie o build otimizado
-npm run build
+# Desenvolvimento
+npm run dev          # Inicia servidor de desenvolvimento
 
-# Preview do build
-npm run preview
+# Build e produção
+npm run build        # Cria build otimizado
+npm run start        # Inicia servidor de produção
+
+# Qualidade de código
+npm run lint         # Verifica problemas no código
+npm run lint:fix     # Corrige automaticamente problemas
+npm run format       # Formata código (alias para lint:fix)
 ```
 
 ---
@@ -111,19 +132,40 @@ npm run preview
 ## 📂 Estrutura do Projeto
 
 ```
-A Definir
+frontend-react-test/
+├── src/
+│   ├── app/                    # Next.js App Router
+│   │   ├── (profile)/          # Grupo de rotas do perfil
+│   │   │   ├── layout.tsx      # Layout do perfil
+│   │   │   ├── page.tsx         # Página de repositórios
+│   │   │   └── starred/        # Página de favoritos
+│   │   ├── layout.tsx           # Layout raiz
+│   │   └── globals.css         # Estilos globais
+│   ├── core/                    # Camada de infraestrutura
+│   │   ├── github/             # Cliente e queries GitHub
+│   │   ├── providers/          # Providers React (React Query)
+│   │   └── store/              # Estado global (Zustand)
+│   ├── domain/                  # Camada de domínio (DDD)
+│   │   ├── repositories/      # Domínio de repositórios
+│   │   ├── starred/            # Domínio de favoritos
+│   │   └── user/               # Domínio de usuário
+│   └── shared/                  # Componentes compartilhados
+│       └── components/         # Componentes reutilizáveis
+├── public/                      # Arquivos estáticos
+├── eslint.config.mjs           # Configuração ESLint
+├── next.config.ts              # Configuração Next.js
+├── package.json                 # Dependências e scripts
+└── tsconfig.json               # Configuração TypeScript
 ```
 
 ---
 
-## 📈 Métricas e Impacto
+## 📈 Performance
 
-### Performance
-
-- **Lighthouse Score**: 85+ (Performance, Accessibility, Best Practices, SEO)
-- **First Contentful Paint**: < 2.0s
-- **Time to Interactive**: < 3s
-- **Bundle Size**: Otimizado com code splitting
+- **Code Splitting**: Automático via Next.js
+- **Cache**: React Query para requisições à API GitHub
+- **Otimizações**: Imagens otimizadas com Next.js Image
+- **Bundle**: Otimizado automaticamente pelo Next.js
 
 ---
 
@@ -139,7 +181,7 @@ Este projeto foi desenvolvido para um teste técnico apenas **Magazord** - Rio d
 Coordenador de Desenvolvimento Frontend
 
 - 💼 LinkedIn: [acesse aqui](https://www.linkedin.com/in/tony-silva/)
-- 📧 Email: <[contato@antoniobsilva.com.br]>
+- 📧 Email: contato@antoniobsilva.com.br
 
 ---
 
@@ -153,6 +195,6 @@ Agradecimento especial a empresa **Magazord** pela confiança no projeto e pela 
 
 **Desenvolvido com muito carinho e apreço**
 
-[⬆ Voltar ao topo](#-nome_do_projeto---título_do_projeto)
+[⬆ Voltar ao topo](#magazord--github-explorer)
 
 </div>
