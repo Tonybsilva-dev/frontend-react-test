@@ -6,10 +6,13 @@ import type {
 	GithubRepoListItem,
 	GithubUserProfile,
 } from "./github.types";
+import type { RepoFilters } from "../store/github-ui.store";
 
 const keys = {
-	repos: (username: string) => ["github", "repos", username] as const,
-	starred: (username: string) => ["github", "starred", username] as const,
+	repos: (username: string, filters: RepoFilters) =>
+		["github", "repos", username, filters] as const,
+	starred: (username: string, filters: RepoFilters) =>
+		["github", "starred", username, filters] as const,
 	repo: (owner: string, repo: string) =>
 		["github", "repo", owner, repo] as const,
 	profile: (username: string) => ["github", "profile", username] as const,
@@ -17,11 +20,14 @@ const keys = {
 
 export function useUserRepos(
 	username: string,
+	filters: RepoFilters,
 ): UseQueryResult<GithubRepoListItem[], Error> {
 	return useQuery({
-		queryKey: keys.repos(username),
+		queryKey: keys.repos(username, filters),
 		queryFn: () =>
-			githubGet<GithubRepoListItem[]>(githubEndpoints.userRepos(username)),
+			githubGet<GithubRepoListItem[]>(
+				githubEndpoints.userRepos(username, filters),
+			),
 		enabled: !!username?.trim(),
 		staleTime: 1000 * 60,
 		refetchOnWindowFocus: false,
@@ -37,11 +43,14 @@ export function useUserRepos(
 export function useUserStarred(
 	username: string,
 	enabled: boolean,
+	filters: RepoFilters,
 ): UseQueryResult<GithubRepoListItem[], Error> {
 	return useQuery({
-		queryKey: keys.starred(username),
+		queryKey: keys.starred(username, filters),
 		queryFn: () =>
-			githubGet<GithubRepoListItem[]>(githubEndpoints.userStarred(username)),
+			githubGet<GithubRepoListItem[]>(
+				githubEndpoints.userStarred(username, filters),
+			),
 		enabled: enabled && !!username?.trim(),
 		staleTime: 1000 * 60,
 		refetchOnWindowFocus: false,

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Roboto } from "next/font/google";
 import "./globals.css";
 import { ReactQueryProvider } from "../core/providers/react-query.provider";
 
@@ -13,10 +13,17 @@ const geistMono = Geist_Mono({
 	subsets: ["latin"],
 });
 
+const roboto = Roboto({
+	weight: ["100", "300", "400", "500", "700", "900"],
+	style: ["normal", "italic"],
+	subsets: ["latin"],
+	variable: "--font-roboto",
+});
+
 export const metadata: Metadata = {
 	title: {
-		template: "%s | Github Explorer",
-		default: "Github Explorer",
+		template: "%s | Magazord",
+		default: "Magazord",
 	},
 	description: "Magazord | Github Explorer",
 };
@@ -27,9 +34,9 @@ export default function RootLayout({
 	children: React.ReactNode;
 }>) {
 	return (
-		<html lang="en">
+		<html lang="pt-BR">
 			<body
-				className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+				className={`${geistSans.variable} ${geistMono.variable} ${roboto.variable} antialiased`}
 			>
 				<ReactQueryProvider>{children}</ReactQueryProvider>
 			</body>

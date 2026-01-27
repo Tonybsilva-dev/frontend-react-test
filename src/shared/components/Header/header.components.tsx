@@ -4,7 +4,7 @@ export const Header = () => {
 	return (
 		<header className="w-full h-18 bg-brand-black text-brand-white">
 			<div className="w-full flex justify-center items-center h-full">
-				<div className="w-full max-w-3xl h-full flex items-center px-[96px]">
+				<div className="w-full max-w-7xl h-full flex items-center px-24">
 					<div className="flex items-center gap-2">
 						<Image
 							src="/github-logo.svg"

@@ -1,9 +1,16 @@
 @import "tailwindcss";
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@layer base {
+  * {
+    margin: unset;
+    padding: unset;
+  }
+  
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
 }
 
 :root {
@@ -13,20 +20,35 @@
   --brand-white: #FFFFFF;
   --brand-gray: #F8F8F8;
   --brand-border-gray: #DBDBDB;
+  --brand-blue-dark: #0056A6;
+  --brand-blue-light: #0587FF;
+  --brand-red: #ef4444;
+  --width-sidebar: 260px;
+  --width-details-panel: 420px;
+  --radius-filter: 42px;
 }
 
 @theme inline {
-  /* Cores */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-brand-black: var(--brand-black);
   --color-brand-white: var(--brand-white);
   --color-brand-gray: var(--brand-gray);
   --color-brand-border-gray: var(--brand-border-gray);
+  --color-brand-blue-dark: var(--brand-blue-dark);
+  --color-brand-blue-light: var(--brand-blue-light);
+  --color-brand-red: var(--brand-red);
   
-  /* Fontes */
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-roboto: var(--font-roboto);
+  
+  --max-width-4xl: 56rem;
+  --max-width-5xl: 64rem;
+  --max-width-7xl: 80rem;
+  --width-sidebar: var(--width-sidebar);
+  --width-details-panel: var(--width-details-panel);
+  --radius-filter: var(--radius-filter);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -37,5 +59,5 @@
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-roboto), Arial, Helvetica, sans-serif;
 }
